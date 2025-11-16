@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuraCare — AI for Burnout Prevention & Resilience</title>
+    
+    <meta name="description" content="NeuraCare uses AI to detect burnout early, provide CBT-style reframing, and build long-term mental resilience. 14-day free trial.">
+    <meta property="og:title" content="NeuraCare — AI for Burnout Prevention & Resilience">
+    <meta property="og:description" content="NeuraCare uses AI to detect burnout early and build long-term mental resilience.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://your-domain.com/images/neuracare-og-image.png"> <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ----------------------------------
+        NEURACARE GLOBAL DESIGN SYSTEM
+        ----------------------------------
+        */
+
+        :root {
+            /* Colors */
+            --color-primary: #0A0F1F; /* Deep Tech */
+            --color-accent: #4DF2FF; /* Aqua Electric */
+            --color-secondary: #9B7BFF; /* Lavender Electric */
+            --color-surface: #F8F9FC; /* Soft White */
+            --color-text: #E0E4F1; /* Light text for dark bg */
+            --color-text-muted: #A0AEC0;
+            --gradient-hero: linear-gradient(110deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+            
+            /* Typography */
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+
+            /* Glassmorphism */
+            --glass-bg: rgba(26, 34, 60, 0.4);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --glass-blur: backdrop-filter(blur(12px));
+            --glass-shadow: 0 8px 32px rgba(10, 15, 31, 0.2);
+
+            /* Neon Glows (Subtle) */
+            --neon-glow-accent: 0 0 15px rgba(77, 242, 255, 0.3), 0 0 5px rgba(77, 242, 255, 0.5);
+            --neon-glow-secondary: 0 0 15px rgba(155, 123, 255, 0.3), 0 0 5px rgba(155, 123, 255, 0.5);
+            --neon-glow-cta: 0 0 20px rgba(103, 218, 255, 0.5), 0 0 10px rgba(155, 123, 255, 0.4);
+        }
+
+        /* ----------------------------------
+        GLOBAL RESET & BASE STYLES
+        ----------------------------------
+        */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Accessibility: Skip to Content */
+        .skip-to-content {
+            position: absolute;
+            left: -10000px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            background: var(--color-surface);
+            color: var(--color-primary);
+            padding: 1rem;
+            z-index: 9999;
+        }
+
+        .skip-to-content:focus {
+            left: 50%;
+            transform: translateX(-50%);
+            width: auto;
+            height: auto;
+            clip: auto;
+            overflow: visible;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--color-surface);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.25rem; }
+        h3 { font-size: 1.5rem; }
+
+        p {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--color-surface);
+        }
+
+        img, svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Helper class for section padding */
+        .section {
+            padding: 6rem 0;
+            overflow: hidden; /* For animations */
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+        }
+
+        /* ----------------------------------
+        ANIMATIONS (Scroll Fade-in)
+        ----------------------------------
+        */
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Staggered animation delays */
+        .animate-on-scroll:nth-child(2) { transition-delay: 0.1s; }
+        .animate-on-scroll:nth-child(3) { transition-delay: 0.2s; }
+        .animate-on-scroll:nth-child(4) { transition-delay: 0.3s; }
+        .animate-on-scroll:nth-child(5) { transition-delay: 0.4s; }
+        .animate-on-scroll:nth-child(6) { transition-delay: 0.5s; }
+
+
+        /* ----------------------------------
+        REUSABLE COMPONENTS
+        ----------------------------------
+        */
+
+        .btn {
+            display: inline-block;
+            font-family: var(--font-heading);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.8rem 1.75rem;
+            border-radius: 28px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-hero);
+            color: var(--color-primary);
+            box-shadow: var(--neon-glow-cta);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02) translateY(-2px);
+            box-shadow: 0 0 30px rgba(103, 218, 255, 0.7), 0 0 15px rgba(155, 123, 255, 0.6);
+            color: #0A0F1F;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-accent);
+            border: 1px solid var(--color-accent);
+            box-shadow: var(--neon-glow-accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-accent);
+            color: var(--color-primary);
+            transform: scale(1.02) translateY(-2px);
+            box-shadow: 0 0 25px rgba(77, 242, 255, 0.6);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            border: var(--glass-border);
+            border-radius: 16px;
+            box-shadow: var(--glass-shadow);
+            -webkit-backdrop-filter: var(--glass-blur);
+            backdrop-filter: var(--glass-blur);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 12px 40px rgba(10, 15, 31, 0.3), var(--neon-glow-secondary);
+            border-color: rgba(155, 123, 255, 0.5);
+        }
+
+        /* ----------------------------------
+        HEADER & NAVIGATION
+        ----------------------------------
+        */
+
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            background: rgba(10, 15, 31, 0.7);
+            -webkit-backdrop-filter: var(--glass-blur);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .site-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-surface);
+            text-decoration: none;
+        }
+
+        .logo-accent {
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.75rem;
+        }
+
+        .main-nav a {
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            padding-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-hero);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--color-surface);
+        }
+        
+        .main-nav a:hover::after,
+        .main-nav a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .nav-cta .btn {
+            padding: 0.6rem 1.25rem;
+            font-size: 0.9rem;
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-nav-toggle .icon-bar {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--color-surface);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* ----------------------------------
+        HERO SECTION
+        ----------------------------------
+        */
+
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px; /* Offset for fixed header */
+        }
+
+        /* Animated Gradient Background */
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--color-primary) 30%, var(--color-secondary) 80%, var(--color-accent) 100%);
+            background-size: 400% 400%;
+            animation: gradient-flow 15s ease infinite;
+            z-index: -2;
+            opacity: 0.2;
+        }
+        
+        /* Subtle Neural Particle Overlay (CSS only) */
+        #hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(var(--color-accent) 0.5px, transparent 0.5px), radial-gradient(var(--color-secondary) 0.5px, transparent 0.5px);
+            background-size: 20px 20px, 30px 30px;
+            background-position: 0 0, 15px 15px;
+            animation: particle-move 60s linear infinite;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes particle-move {
+            0% { background-position: 0 0, 15px 15px; }
+            100% { background-position: 1000px 1000px, 1015px 1015px; }
+        }
+
+        .hero-content {
+            max-width: 750px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        #hero h1 {
+            font-size: 4.5rem;
+            background: linear-gradient(90deg, var(--color-surface) 70%, var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        #hero h2 {
+            font-family: var(--font-body);
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-microcopy {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            opacity: 0.8;
+        }
+
+        /* ----------------------------------
+        FEATURES SECTION
+        ----------------------------------
+        */
+
+        #features {
+            background: var(--color-primary);
+            position: relative;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .feature-card {
+            padding: 2.5rem 2rem;
+        }
+
+        .feature-card-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 1.5rem;
+            color: var(--color-accent); /* Placeholder icon color */
+        }
+        
+        .feature-card-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-surface);
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text-muted);
+        }
+
+        .feature-card .cta-link {
+            font-family: var(--font-heading);
+            font-weight: 500;
+            color: var(--color-accent);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .feature-card .cta-link::after {
+            content: '→';
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .cta-link::after {
+            transform: translateX(5px);
+        }
+        
+        /* ----------------------------------
+        HOW IT WORKS SECTION
+        ----------------------------------
+        */
+
+        #how-it-works {
+            background-color: #0E1528; /* Slightly lighter than primary */
+        }
+
+        .how-it-works-flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+        
+        /* Dashed line connecting steps (pseudo-element) */
+        .how-it-works-flow::before {
+            content: '';
+            position: absolute;
+            top: 40px; /* Adjust vertical position */
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, 
+                var(--color-secondary), 
+                var(--color-secondary) 5px, 
+                transparent 5px, 
+                transparent 10px
+            );
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .how-it-works-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 2px solid var(--color-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            box-shadow: var(--neon-glow-secondary);
+        }
+        
+        .step-icon-wrapper span {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+        }
+
+        .how-it-works-step h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-surface);
+        }
+
+        .how-it-works-step p {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+        
+        /* ----------------------------------
+        PRODUCT SHOWCASE SECTION
+        ----------------------------------
+        */
+        
+        #showcase {
+            background-color: var(--color-primary);
+        }
+
+        .showcase-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            background: var(--glass-bg);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+        
+        .showcase-content h3 {
+            color: var(--color-surface);
+            font-size: 2rem;
+        }
+        
+        .showcase-content p {
+            color: var(--color-accent);
+            font-family: var(--font-body);
+        }
+
+        /* ----------------------------------
+        SCIENCE & TRUST SECTION
+        ----------------------------------
+        */
+        
+        #science {
+            background-color: #0E1528;
+        }
+        
+        .science-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .science-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .science-item svg { /* Placeholder for icons */
+            width: 48px;
+            height: 48px;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .science-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .science-item p {
+            font-size: 0.95rem;
+        }
+
+        /* ----------------------------------
+        TESTIMONIALS SECTION
+        ----------------------------------
+        */
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .testimonial-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--color-text);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .testimonial-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--gradient-hero);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+        
+        .author-info .name {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--color-surface);
+        }
+        
+        .author-info .role {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ----------------------------------
+        PRICING SECTION
+        ----------------------------------
+        */
+
+        #pricing {
+            background-color: #0E1528;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem;
+        }
+
+        /* Highlighted 'Plus' plan */
+        .pricing-card.highlight {
+            transform: scale(1.05);
+            border: 2px solid var(--color-secondary);
+            box-shadow: var(--neon-glow-secondary), 0 0 50px rgba(10, 15, 31, 0.4);
+        }
+        
+        .pricing-card.highlight:hover {
+             transform: scale(1.07) translateY(-5px);
+        }
+
+        .pricing-tier {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-accent);
+        }
+
+        .pricing-price {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--color-surface);
+            margin: 0.5rem 0;
+        }
+        
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--color-text-muted);
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            margin-top: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-top: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+        
+        .pricing-microcopy {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ----------------------------------
+        FAQ SECTION
+        ----------------------------------
+        */
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .faq-question {
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            padding: 1.75rem 0;
+            cursor: pointer;
+            
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--color-surface);
+        }
+        
+        /* Accessibility: Focus state */
+        .faq-question:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        
+        .faq-answer p {
+            padding-bottom: 1.75rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* ----------------------------------
+        FOOTER
+        ----------------------------------
+        */
+        
+        .site-footer {
+            background-color: #0E1528;
+            padding: 4rem 0 2rem 0;
+            border-top: var(--glass-border);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about .logo {
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        
+        .footer-about p {
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+        
+        .footer-newsletter-form {
+            display: flex;
+            margin-top: 1rem;
+        }
+        
+        .footer-newsletter-form input {
+            flex-grow: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--glass-border);
+            background: var(--color-primary);
+            color: var(--color-surface);
+            border-radius: 6px 0 0 6px;
+        }
+        
+         .footer-newsletter-form input:focus {
+             border-color: var(--color-accent);
+             outline: none;
+         }
+        
+        .footer-newsletter-form button {
+            padding: 0.75rem 1rem;
+            border: none;
+            background: var(--gradient-hero);
+            color: var(--color-primary);
+            font-weight: 600;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+        }
+        
+        .footer-links h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-surface);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+        
+        .footer-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-copyright, .footer-social a {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* ----------------------------------
+        RESPONSIVENESS
+        ----------------------------------
+        */
+
+        @media (max-width: 992px) {
+            h1 { font-size: 3rem; }
+            #hero h1 { font-size: 3.5rem; }
+            h2 { font-size: 2rem; }
+
+            .features-grid { grid-template-columns: 1fr 1fr; }
+            .how-it-works-flow { grid-template-columns: 1fr 1fr; }
+            .how-it-works-flow::before { display: none; } /* Hide line on tablet */
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-card.highlight { transform: scale(1); } /* Remove highlight zoom */
+            .science-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 4rem 0; }
+            
+            /* Mobile Nav */
+            .main-nav {
+                position: fixed;
+                top: 0;
+                right: -100%; /* Off-screen */
+                width: 80%;
+                height: 100vh;
+                background: var(--color-primary);
+                padding: 6rem 2rem 2rem 2rem;
+                transition: right 0.4s ease-in-out;
+                z-index: 999;
+                border-left: var(--glass-border);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+            }
+            
+            .main-nav.is-open {
+                right: 0;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .main-nav a {
+                font-size: 1.2rem;
+            }
+            
+            .nav-cta {
+                display: none; /* Hide main CTA, show in mobile menu if needed */
+            }
+
+            .mobile-nav-toggle {
+                display: block;
+            }
+            
+            .mobile-nav-toggle.is-open .icon-bar:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+            .mobile-nav-toggle.is-open .icon-bar:nth-child(2) {
+                opacity: 0;
+            }
+            .mobile-nav-toggle.is-open .icon-bar:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -6px);
+            }
+
+            #hero h1 { font-size: 2.75rem; }
+            #hero h2 { font-size: 1.1rem; }
+            .hero-cta { flex-direction: column; gap: 1rem; }
+            
+            .features-grid { grid-template-columns: 1fr; }
+            .how-it-works-flow { grid-template-columns: 1fr; }
+            
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="#hero" class="logo">Neura<span class="logo-accent">Care</span></a>
+            
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    </ul>
+            </nav>
+
+            <div class="nav-cta">
+                <a href="#pricing" class="btn btn-secondary">Start Free</a>
+            </div>
+
+            <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-controls="main-nav" aria-expanded="false">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <section id="hero">
+            <div class="container">
+                <div class="hero-content text-center animate-on-scroll">
+                    <h1>Rebuild your mind. Recharge your life.</h1>
+                    <h2>NeuraCare uses AI to detect burnout early, reframe harmful thinking, and strengthen real-world resilience.</h2>
+                    
+                    <div class="hero-cta">
+                        <a href="#pricing" class="btn btn-primary">Start Free</a>
+                        <a href="#features" class="btn btn-secondary">Explore Features</a>
+                    </div>
+
+                    <p class="hero-microcopy">No credit card • 14-day free trial • GDPR-safe</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="container">
+                <div class="section-heading text-center animate-on-scroll">
+                    <h2>An AI that strengthens, not just tracks.</h2>
+                    <p>NeuraCare goes beyond simple tracking to provide real-time, evidence-based interventions that help you build resilience.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card glass-card animate-on-scroll">
+                        <div class="feature-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                        </div>
+                        <h3>Cognitive Reframing Module</h3>
+                        <p>Detects common cognitive distortions and guides you through short CBT-style reframes.</p>
+                        <a href="#" class="cta-link">Demo</a>
+                    </div>
+                    
+                    <div class="feature-card glass-card animate-on-scroll">
+                        <div class="feature-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v.001M9 13.5v.001M9 9.75v.001M12 21h-3a2 2 0 01-2-2V5a2 2 0 012-2h6a2 2 0 012 2v1m0 10.5h.008.007c.086 0 .16.02.23.058a2.12 2.12 0 011.275 1.275c.038.07.058.144.058.23s-.02.16-.058.23a2.12 2.12 0 01-1.275 1.275c-.07.038-.144.058-.23.058h-.008s-.007 0-.007 0h-.008Z" /></svg>
+                        </div>
+                        <h3>Digital Body Language</h3>
+                        <p>Contextual signals from typing and behavior that reveal hidden fatigue or stress.</p>
+                        <a href="#" class="cta-link">Learn more</a>
+                    </div>
+
+                    <div class="feature-card glass-card animate-on-scroll">
+                        <div class="feature-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" /><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" /></svg>
+                        </div>
+                        <h3>Burnout Detection Model</h3>
+                        <p>Real-time scores for Exhaustion, Cynicism, and Efficacy with actionable next steps.</p>
+                        <a href="#" class="cta-link">See sample report</a>
+                    </div>
+
+                    <div class="feature-card glass-card animate-on-scroll">
+                        <div class="feature-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" /></svg>
+                        </div>
+                        <h3>Resilience Log</h3>
+                        <p>Record wins, gratitude, and progress. The AI amplifies and archives your growth.</p>
+                        <a href="#" class="cta-link">Open log</a>
+                    </div>
+
+                    <div class="feature-card glass-card animate-on-scroll">
+                        <div class="feature-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 12c0-3.036 2.464-5.5 5.5-5.5S18.5 8.964 18.5 12 16.036 17.5 13 17.5s-5.5-2.464-5.5-5.5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 9.75v1.5m0 3v1.5m-3.75-4.5h1.5m3 0h1.5" /></svg>
+                        </div>
+                        <h3>Guided Breathing Engine</h3>
+                        <p>Interactive visual breathing exercises to reduce physiological arousal in minutes.</p>
+                        <a href="#" class="cta-link">Try it</a>
+                    </div>
+
+                    <div class="feature-card glass-card animate-on-scroll">
+                        <div class="feature-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.75 9.75 0 00-3.03-3.03l-4.95-4.95a9.75 9.75 0 00-3.03-3.03m11.01 11.01L12 12m0 0L5.28 5.28m6.72 6.72L5.28 18.72m6.72-6.72L18.72 5.28" /></svg>
+                        </div>
+                        <h3>Organizational Pulse</h3>
+                        <p>Anonymized group-level insights to help teams fix systemic issues — not blame individuals.</p>
+                        <a href="#" class="cta-link">Enterprise</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="section">
+            <div class="container">
+                <div class="section-heading text-center animate-on-scroll">
+                    <h2>Get started in 3 minutes.</h2>
+                    <p>A simple flow designed for consistency, not commitment.</p>
+                </div>
+                
+                <div class="how-it-works-flow">
+                    <div class="how-it-works-step animate-on-scroll">
+                        <div class="step-icon-wrapper"><span>1</span></div>
+                        <h3>Write a 1–3 minute log.</h3>
+                        <p>Quick check-in: 1–3 minutes.</p>
+                    </div>
+                    <div class="how-it-works-step animate-on-scroll">
+                        <div class="step-icon-wrapper"><span>2</span></div>
+                        <h3>AI analyzes your words + typing signals.</h3>
+                        <p>Contextual analysis for a richer signal.</p>
+                    </div>
+                    <div class="how-it-works-step animate-on-scroll">
+                        <div class="step-icon-wrapper"><span>3</span></div>
+                        <h3>You get targeted interventions.</h3>
+                        <p>Reframing prompts, breathing, and resilience tips.</p>
+                    </div>
+                    <div class="how-it-works-step animate-on-scroll">
+                        <div class="step-icon-wrapper"><span>4</span></div>
+                        <h3>Track + grow.</h3>
+                        <p>See progress on your resilience dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="showcase" class="section">
+            <div class="container">
+                <div class="section-heading text-center animate-on-scroll">
+                    <h2>See NeuraCare in Action</h2>
+                    <p>From detection to reframing, all in one seamless flow.</p>
+                </div>
+                <div class="showcase-content animate-on-scroll">
+                    <h3>[Interactive Device Mockups Here]</h3>
+                    <p>(Desktop & Mobile views showing analysis, reframe, and breathing modules)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="science" class="section">
+            <div class="container">
+                <div class="section-heading text-center animate-on-scroll">
+                    <h2>Built on Science, Secured by Design.</h2>
+                    <p>We combine clinical principles with enterprise-grade privacy.</p>
+                </div>
+                
+                <div class="science-grid">
+                    <div class="science-item animate-on-scroll">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.185 0 4.236.625 6 1.701m6-11.559c-2.185 0-4.236.625-6 1.701m6 11.559V3.75c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.185 0-4.236.625-6 1.701" /></svg>
+                        <h3>Built on CBT Principles</h3>
+                        <p>Our reframing module uses established Cognitive Behavioral Therapy techniques to identify and challenge distortions.</p>
+                    </div>
+                    <div class="science-item animate-on-scroll">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+                        <h3>Privacy-First & Anonymized</h3>
+                        <p>End-to-end encryption for personal logs. Organizational insights are always aggregated and fully anonymized.</p>
+                    </div>
+                    <div class="science-item animate-on-scroll">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.697 50.697 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5z" /></svg>
+                        <h3>Clinical Advisors</h3>
+                        <p>Our models and interventions are developed and validated in partnership with licensed psychologists and burnout researchers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="testimonials" class="section">
+            <div class="container">
+                <div class="section-heading text-center animate-on-scroll">
+                    <h2>Trusted by individuals and teams</h2>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card glass-card animate-on-scroll">
+                        <p class="testimonial-quote">"This helped me reframe stress into actionable steps. Seeing the 'all-or-nothing' tag on my thoughts was a game-changer."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">AS</div>
+                            <div class="author-info">
+                                <span class="name">Alex S.</span>
+                                <span class="role">Software Engineer</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card glass-card animate-on-scroll">
+                        <p class="testimonial-quote">"As a manager, the anonymized 'Org Pulse' showed me my team wasn't cynical—they were exhausted. We changed our sprint planning, and it made all the difference."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">MJ</div>
+                            <div class="author-info">
+                                <span class="name">Maria J.</span>
+                                <span class="role">Design Lead</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card glass-card animate-on-scroll">
+                        <p class="testimonial-quote">"The typing analysis is subtle but brilliant. It notices I'm struggling before I do, usually when my backspace rate spikes. It's like an early warning system."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">KR</div>
+                            <div class="author-info">
+                                <span class="name">Ken R.</span>
+                                <span class="role">Product Manager</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="section">
+            <div class="container">
+                <div class="section-heading text-center animate-on-scroll">
+                    <h2>Find your plan</h2>
+                    <p>Start for free. Upgrade when you're ready.</p>
+                    </div>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card glass-card animate-on-scroll">
+                        <span class="pricing-tier">Free</span>
+                        <div class="pricing-price">$0</div>
+                        <ul class="pricing-features">
+                            <li>Basic journaling</li>
+                            <li>Breathing tools</li>
+                            <li>7-day history</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">Start Free</a>
+                    </div>
+                    
+                    <div class="pricing-card glass-card highlight animate-on-scroll">
+                        <span class="pricing-tier">Plus</span>
+                        <div class="pricing-price">$8 <span>/ month</span></div>
+                        <ul class="pricing-features">
+                            <li>Full analysis</li>
+                            <li>Cognitive Reframing</li>
+                            <li>30-day history</li>
+                            <li>Weekly digest</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary">Upgrade to Plus</a>
+                        <small style="text-align: center; font-size: 0.8rem; color: var(--color-text-muted); margin-top: -1rem;">Billed annually</small>
+                    </div>
+                    
+                    <div class="pricing-card glass-card animate-on-scroll">
+                        <span class="pricing-tier">Pro</span>
+                        <div class="pricing-price">$29 <span>/ month</span></div>
+                        <ul class="pricing-features">
+                            <li>All 'Plus' features</li>
+                            <li>Team features</li>
+                            <li>Anonymized Org Pulse</li>
+                            <li>Priority support</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">Get Pro</a>
+                         <small style="text-align: center; font-size: 0.8rem; color: var(--color-text-muted); margin-top: -1rem;">Billed annually</small>
+                    </div>
+                </div>
+                
+                <p class="pricing-microcopy animate-on-scroll">All plans include secure payment and you can cancel anytime.</p>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="container">
+                <div class="section-heading text-center animate-on-scroll">
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                
+                <div class="faq-container animate-on-scroll">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+                            Is my data private?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-1">
+                            <p>Yes. Personal logs are end-to-end encrypted. Organizational reports are aggregated and anonymized. We never store raw keystrokes.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+                            Is this therapy?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-2">
+                            <p>No. NeuraCare provides evidence-based tools and coaching; it’s not a replacement for licensed mental health care. We are a digital wellness tool designed to build resilience and prevent burnout.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+                            How is typing data used?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-3">
+                            <p>Client-side metrics (like typing speed, pause frequency, and error rate) are used as metadata to improve the detection of fatigue or cognitive overload. We NEVER store your raw keystrokes. This analysis happens on your device before the data is anonymized and used as a signal.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+                            How does the 'Organizational Pulse' work?
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-4">
+                            <p>For 'Pro' plans, data is aggregated at a team level (e.g., 'Engineering' or 'Design') and fully anonymized. A minimum team size (e.g., 10+ users) is required to view any data, ensuring no individual can ever be identified. It shows trends like "Exhaustion score for this department is up 15%"—it never shows individual logs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#hero" class="logo">Neura<span class="logo-accent">Care</span></a>
+                    <p>Rebuild your mind. Recharge your life.</p>
+                    
+                    <form class="footer-newsletter-form" action="#">
+                        <label for="newsletter-email" class="sr-only">Email for newsletter</label>
+                        <input type="email" id="newsletter-email" placeholder="Your email for updates" required>
+                        <button type="submit">Go</button>
+                    </form>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#science">Science</a></li>
+                        <li><a href="#">Enterprise</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog/Resources</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2025 NeuraCare. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="NeuraCare on Twitter">Twitter</a>
+                    <a href="#" aria-label="NeuraCare on LinkedIn">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            /**
+             * 1. Scroll-reveal Animations
+             * Uses IntersectionObserver to add 'is-visible' class
+             */
+            const scrollElements = document.querySelectorAll('.animate-on-scroll');
+
+            const elementInView = (el, dividend = 1) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (
+                    elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+                );
+            };
+
+            const displayScrollElement = (element) => {
+                element.classList.add('is-visible');
+            };
+
+            const hideScrollElement = (element) => {
+                element.classList.remove('is-visible');
+            };
+
+            // We use a modern IntersectionObserver for performance
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            displayScrollElement(entry.target);
+                            // We can unobserve if we only want the animation to happen once
+                            // observer.unobserve(entry.target);
+                        } else {
+                            // Optional: hide element when it scrolls out of view
+                            // hideScrollElement(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 }); // Trigger when 10% of the element is visible
+
+                scrollElements.forEach(el => {
+                    observer.observe(el);
+                });
+            } else {
+                // Fallback for older browsers (less performant)
+                const handleScrollAnimation = () => {
+                    scrollElements.forEach(el => {
+                        if (elementInView(el, 1.25)) {
+                            displayScrollElement(el);
+                        }
+                    });
+                }
+                window.addEventListener('scroll', handleScrollAnimation);
+                handleScrollAnimation(); // Initial check
+            }
+
+            /**
+             * 2. FAQ Accordion
+             */
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Close all other items (optional)
+                    // faqItems.forEach(i => closeFaq(i));
+
+                    if (isActive) {
+                        closeFaq(item);
+                    } else {
+                        openFaq(item);
+                    }
+                });
+                
+                const openFaq = (item) => {
+                    const question = item.querySelector('.faq-question');
+                    const answer = item.querySelector('.faq-answer');
+                    item.classList.add('active');
+                    question.setAttribute('aria-expanded', 'true');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+                
+                const closeFaq = (item) => {
+                    const question = item.querySelector('.faq-question');
+                    const answer = item.querySelector('.faq-answer');
+                    item.classList.remove('active');
+                    question.setAttribute('aria-expanded', 'false');
+                    answer.style.maxHeight = '0';
+                }
+            });
+
+            /**
+             * 3. Mobile Navigation
+             */
+            const navToggle = document.getElementById('mobile-nav-toggle');
+            const mainNav = document.getElementById('main-nav');
+
+            if (navToggle && mainNav) {
+                navToggle.addEventListener('click', () => {
+                    const isOpen = mainNav.classList.toggle('is-open');
+                    navToggle.classList.toggle('is-open');
+                    navToggle.setAttribute('aria-expanded', isOpen);
+                    
+                    // Trap focus or manage body scroll if needed
+                    if(isOpen) {
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        document.body.style.overflow = '';
+                    }
+                });
+                
+                // Close nav when a link is clicked
+                mainNav.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mainNav.classList.remove('is-open');
+                        navToggle.classList.remove('is-open');
+                        navToggle.setAttribute('aria-expanded', 'false');
+                        document.body.style.overflow = '';
+                    });
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
